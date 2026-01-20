@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Calm Studio Palette */
+    --background: #fdfbf7;
+    --foreground: #333333;
+
+    --card: #ffffff;
+    --card-foreground: #333333;
+
+    --popover: #ffffff;
+    --popover-foreground: #333333;
+
+    --primary: #c07a50;
+    /* Warm Clay */
+    --primary-foreground: #ffffff;
+
+    --secondary: #e8e6e1;
+    --secondary-foreground: #333333;
+
+    --muted: #f4f2ed;
+    --muted-foreground: #737373;
+
+    --accent: #f0f1f3;
+    --accent-foreground: #333333;
+
+    --destructive: #cc4d4d;
+    --destructive-foreground: #ffffff;
+
+    --border: #eceae5;
+    /* Very subtle warm gray */
+    --input: #eceae5;
+    --ring: #c07a50;
+
+    --radius: 0.75rem;
+    /* Softer, larger radius */
+
+    /* Design Token Aliases */
+    --bg: var(--background);
+    --panel: var(--background);
+    /* Panels blend with bg now */
+    --surface: var(--card);
+    --stroke: var(--border);
+    --text: var(--foreground);
+    --accent-color: var(--primary);
+  }
+
+  .dark {
+    /* Muted Dark Mode - Dark Gray/Coffee, not black */
+    --background: #1a1918;
+    --foreground: #ebe9e4;
+
+    --card: #242321;
+    --card-foreground: #ebe9e4;
+
+    --popover: #242321;
+    --popover-foreground: #ebe9e4;
+
+    --primary: #c07a50;
+    --primary-foreground: #ffffff;
+
+    --secondary: #2a2927;
+    --secondary-foreground: #ebe9e4;
+
+    --muted: #2a2927;
+    --muted-foreground: #8c8c8c;
+
+    --accent: #2a2927;
+    --accent-foreground: #ebe9e4;
+
+    --destructive: #9b1c1c;
+    --destructive-foreground: #ffffff;
+
+    --border: #333230;
+    --input: #333230;
+    --ring: #c07a50;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+  transition: background-color 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Utilities for the Studio look */
+.studio-input {
+  @apply w-full bg-transparent border-b border-stroke py-2 outline-none transition-colors duration-300;
+  @apply focus:border-primary text-lg text-text placeholder:text-muted-foreground placeholder:opacity-50;
+}
+
+.studio-label {
+  @apply text-sm font-medium text-muted-foreground opacity-80 mb-2 block;
+}
+
+/* Slider Customization */
+input[type='range'] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  margin-top: -7px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 2px;
+  cursor: pointer;
+  background: var(--stroke);
+  border-radius: 2px;
+}
+
+/* Hide scrollbars without affecting layout */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
